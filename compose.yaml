@@ -1,0 +1,64 @@
+version: "3.9"
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_SITE_URL=http://localhost:3000
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - NEXT_PUBLIC_ENABLE_PIXELS=false
+      - NEXT_PUBLIC_ENABLE_DEBUG_TRACKING=true
+      - NEXT_PUBLIC_META_AD_ACCOUNT_ID=25119994581026288
+    depends_on:
+      - backend
+    networks:
+      - afritress_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=development
+      - DATABASE_URL=postgres://afritress:afritress@afritress_database:5432/afritress?sslmode=disable
+      - FRONTEND_ORIGIN=http://localhost:3000
+      - ENABLE_CAPI=false
+      - ENABLE_SHEET_WEBHOOK=false
+      - LOG_LEVEL=debug
+      - META_AD_ACCOUNT_ID=25119994581026288
+    depends_on:
+      afritress_database:
+        condition: service_healthy
+    networks:
+      - afritress_network
+
+  afritress_database:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=afritress
+      - POSTGRES_PASSWORD=afritress
+      - POSTGRES_DB=afritress
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U afritress -d afritress"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - afritress_network
+
+volumes:
+  pgdata:
+
+networks:
+  afritress_network:
+    driver: bridge
