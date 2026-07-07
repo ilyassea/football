@@ -43,7 +43,7 @@ function doPost(e) {
       payload.quantity || '',
       payload.sku || '',
       payload.totalprice != null ? payload.totalprice : '',
-      payload.currency || 'fcfa',
+      payload.currency || 'dh',
       payload.status != null ? payload.status : ''
     ]);
 
@@ -77,16 +77,16 @@ function testSetup() {
 function testAppendSampleRow() {
   var sample = {
     date: '01/05/2026',
-    orderid: 'afritress-20260501-TEST01',
-    country: 'Cameroun',
-    name: 'Jean Dupont',
-    phone: '+237670000000',
-    city: 'Douala',
-    product: 'Kit 4 Boxers Slip - Culotte en Fibre de Bambou',
+    orderid: 'afr-20260501-TEST01',
+    country: 'Maroc',
+    name: 'أحمد بنعلي',
+    phone: '+212612345678',
+    city: 'الدار البيضاء',
+    product: 'طقم 4 بوكسرات من ألياف الخيزران',
     quantity: '2',
     sku: 'AFR-BXB-7842',
-    totalprice: 38000,
-    currency: 'fcfa',
+    totalprice: 760,
+    currency: 'dh',
     status: ''
   };
 

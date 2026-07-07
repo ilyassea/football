@@ -11,10 +11,10 @@ Tab name must be **`Sheet1`**.
 Example row:
 
 | Date | orderid | country | name | phone | city | product | quantity | sku | totalprice | currency | status |
-|------|---------|---------|------|-------|------|----------|-----|------------|----------|--------|
-| 01/05/2026 | afritress-20260501-a1b2c3 | Cameroun | Jean Dupont | +237670000000 | Douala | Kit 4 Boxers | 2 | AFR-BXB-7842 | 38000 | fcfa | *(empty)* |
+|------|---------|---------|------|-------|------|----------|----------|-----|------------|----------|--------|
+| 01/05/2026 | afr-20260501-a1b2c3 | Maroc | أحمد بنعلي | +212612345678 | الدار البيضاء | *(produit)* | 1 | AFR-SKU-0001 | 0 | dh | *(empty)* |
 
-Multiple items: `quantity` = `2/1`, `sku` = `AFR-BXB-7842/AFR-SRM-3917`
+Multiple items: `quantity` = `2/1`, `sku` = `AFR-SKU-0001/AFR-SKU-0002`
 
 ## Setup
 
